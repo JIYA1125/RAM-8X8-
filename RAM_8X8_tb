@@ -1,0 +1,48 @@
+
+module RAM8_8_tb();
+  reg clk;
+  reg rst;
+  reg wr_enb;
+  reg[2:0]wr_address;
+  reg[2:0]rd_address;
+  reg[7:0]data_in;
+  wire[7:0]data_out;
+  
+  RAM8_8 dut(clk,rst,wr_enb,wr_address,rd_address,data_in,data_out);
+  
+  initial 
+     begin 
+        {clk,rst,wr_enb,wr_address,rd_address,data_in}=0;
+     end  
+     
+   always #5 clk = ~clk;
+   
+   initial 
+      begin 
+         rst=1'b1;
+         #10;
+         rst=1'b0;
+         #10;
+         
+         wr_enb=1;
+         wr_address=3'b100;
+         data_in=5;
+         
+         #10;
+         wr_enb=1;
+         wr_address=3'b010;
+         data_in=10;
+         
+         #10;
+         wr_enb=0;
+         rd_address=3'b100;
+         
+          #10;
+         rd_address=3'b010;
+         
+         #50;
+         $finish;
+         
+     end    
+                        
+endmodule
